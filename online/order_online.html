@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FoodSmart - Online Order</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/orderstyle.css" />
+</head>
+<body>
+  <header>
+    <img src="../images/logo_gepuk.png" alt="FoodSmart Logo" class="logo" />
+    <nav>
+      <ul>
+        <li><a href="index_online.html">Home</a></li>
+        <li><a href="menu_online.html">Menu</a></li>
+        <li><a href="order_online.html">Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>🛒 Place Your Online Order</h1>
+    <form id="orderForm" action="payment_online.html" method="GET">
+      <div class="sets">
+
+        <!-- Repeat for Set A–D -->
+        <div class="set-item" data-setid="A">
+          <img src="../images/setA.jpg" alt="Set A" />
+          <div class="set-info">
+            <div class="set-name">Set A (Classic Combo)</div>
+            <div class="set-price">RM 12.00</div>
+            <div class="quantity-controls">
+              <button type="button" class="minus-btn">-</button>
+              <span class="quantity">0</span>
+              <button type="button" class="plus-btn">+</button>
+              <input type="hidden" name="qty_A" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="set-item" data-setid="B">
+          <img src="../images/setB.jpg" alt="Set B" />
+          <div class="set-info">
+            <div class="set-name">Set B (Power Plate)</div>
+            <div class="set-price">RM 14.00</div>
+            <div class="quantity-controls">
+              <button type="button" class="minus-btn">-</button>
+              <span class="quantity">0</span>
+              <button type="button" class="plus-btn">+</button>
+              <input type="hidden" name="qty_B" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="set-item" data-setid="C">
+          <img src="../images/setC.jpg" alt="Set C" />
+          <div class="set-info">
+            <div class="set-name">Set C (Spicy Supreme)</div>
+            <div class="set-price">RM 16.00</div>
+            <div class="quantity-controls">
+              <button type="button" class="minus-btn">-</button>
+              <span class="quantity">0</span>
+              <button type="button" class="plus-btn">+</button>
+              <input type="hidden" name="qty_C" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="set-item" data-setid="D">
+          <img src="../images/setD.jpg" alt="Set D" />
+          <div class="set-info">
+            <div class="set-name">Set D (TipTop Special)</div>
+            <div class="set-price">RM 17.00</div>
+            <div class="quantity-controls">
+              <button type="button" class="minus-btn">-</button>
+              <span class="quantity">0</span>
+              <button type="button" class="plus-btn">+</button>
+              <input type="hidden" name="qty_D" value="0" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <label for="name">Name <span class="required">*</span></label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Email <span class="required">*</span></label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="contact">Contact Number <span class="required">*</span></label>
+      <input type="tel" id="contact" name="contact" required />
+
+      <label>Order Type <span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="orderType" value="Pickup" required /> Pickup</label>
+        <label><input type="radio" name="orderType" value="Delivery" /> Delivery</label>
+      </div>
+
+      <div id="addressSection" style="display: none;">
+        <label for="address">Delivery Address <span class="required">*</span></label>
+        <textarea id="address" name="address" placeholder="Your full address"></textarea>
+        <p style="color: red; font-weight: bold;">🚚 RM5 Delivery Charge Applies</p>
+      </div>
+
+      <label for="instructions">Special Instructions</label>
+      <textarea id="instructions" name="instructions" placeholder="Any notes? (Optional)" rows="3"></textarea>
+
+      <div class="total-price" id="totalPrice">Total: RM 0.00</div>
+      <input type="hidden" name="totalPrice" id="totalPriceInput" value="0" />
+
+      <button type="submit">Proceed to Payment</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 FoodSmart. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const prices = { A: 12, B: 14, C: 16, D: 17 };
+    const deliveryFee = 5;
+    let isDelivery = false;
+
+    document.querySelectorAll('.plus-btn, .minus-btn').forEach(button => {
+      button.addEventListener('click', function () {
+        const parent = this.closest('.set-item');
+        const setId = parent.dataset.setid;
+        const qtySpan = parent.querySelector('.quantity');
+        const hiddenInput = parent.querySelector(`input[name=qty_${setId}]`);
+        let qty = parseInt(qtySpan.textContent);
+
+        qty += this.classList.contains('plus-btn') ? 1 : -1;
+        if (qty < 0) qty = 0;
+
+        qtySpan.textContent = qty;
+        hiddenInput.value = qty;
+
+        updateTotal();
+      });
+    });
+
+    document.querySelectorAll('input[name="orderType"]').forEach(radio => {
+      radio.addEventListener('change', function () {
+        isDelivery = this.value === "Delivery";
+        document.getElementById("addressSection").style.display = isDelivery ? "block" : "none";
+        updateTotal();
+      });
+    });
+
+    function updateTotal() {
+      let total = 0;
+      for (let key in prices) {
+        const qty = parseInt(document.querySelector(`input[name=qty_${key}]`).value);
+        total += prices[key] * qty;
+      }
+      if (isDelivery) total += deliveryFee;
+
+      document.getElementById("totalPrice").textContent = "Total: RM " + total.toFixed(2);
+      document.getElementById("totalPriceInput").value = total.toFixed(2);
+    }
+  </script>
+</body>
+</html>

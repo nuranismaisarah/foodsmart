@@ -1,0 +1,250 @@
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: orange;
+}
+
+.logo {
+  height: 40px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+}
+
+nav ul li {
+  margin: 0 10px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #222;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px;
+  background: #fff8f0;
+}
+
+.hero-text {
+  max-width: 50%;
+}
+
+.hero-text p {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+.hero-buttons {
+  margin-top: 20px;
+  display: flex;
+  gap: 15px;
+}
+
+.menu-button {
+  display: inline-block;
+  background-color: orange;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  transition: background 0.3s ease;
+  text-align: center;
+}
+
+.menu-button:hover {
+  background-color: darkorange;
+}
+
+.hero-image img {
+  width: 300px;
+  border-radius: 20px;
+}
+
+.menu {
+  padding: 40px;
+  background-color: #fff;
+}
+
+.menu h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.menu-item {
+  margin-top: 20px;
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 10px;
+  background: #f9f9f9;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu-item img {
+  width: 100px;
+  border-radius: 10px;
+}
+
+.menu-item h3 {
+  margin: 0;
+}
+
+.menu-item p {
+  margin: 5px 0;
+}
+
+.menu-item span {
+  font-weight: bold;
+  color: green;
+}
+
+.thankyou {
+  padding: 60px;
+  text-align: center;
+}
+
+.feedback-container {
+  max-width: 600px;
+  margin: 40px auto 60px;
+  padding: 20px;
+  background-color: #fff8f0;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.feedback-container h1 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #d35400;
+}
+
+.feedback-container p {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #555;
+  font-size: 1.1em;
+}
+
+.feedback-container form label {
+  font-weight: bold;
+  margin-top: 15px;
+  display: block;
+  color: #444;
+}
+
+.feedback-container form input,
+.feedback-container form textarea {
+  width: 100%;
+  padding: 12px 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.feedback-container form input:focus,
+.feedback-container form textarea:focus {
+  border-color: #d35400;
+  outline: none;
+}
+
+.feedback-container form button {
+  margin-top: 25px;
+  background-color: #d35400;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+.feedback-container form button:hover {
+  background-color: #e67e22;
+}
+
+.required {
+  color: red;
+}
+
+footer {
+  text-align: center;
+  padding: 4px 2px;
+  background-color: #d35400;
+  color: white;
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+  font-size: 0.9em;
+}
+
+.thankyou-container {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.thankyou-container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.thankyou-buttons {
+  margin-top: 30px;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 12px 25px;
+  text-decoration: none;
+  border-radius: 8px;
+  margin: 0 10px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.btn-primary {
+  background-color: #e94e1b;
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #ccc;
+  color: #333;
+}
+
+.btn-primary:hover {
+  background-color: #c43d0e;
+}
+
+.btn-secondary:hover {
+  background-color: #aaa;
+}

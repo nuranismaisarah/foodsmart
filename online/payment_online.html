@@ -1,0 +1,103 @@
+<!-- payment_online.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodSmart Online - Payment</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .payment-container {
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: #ffffff;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      text-align: center;
+    }
+    .payment-container h1 { margin-bottom: 20px; color: #333; }
+    select, button {
+      width: 100%; padding: 12px; margin: 10px 0;
+      border: 1px solid #ccc; border-radius: 8px; font-size: 16px;
+    }
+    .btn-confirm {
+      background-color: #28a745; color: white; font-weight: bold;
+      cursor: pointer; transition: background-color 0.3s ease;
+    }
+    .btn-confirm:hover { background-color: #218838; }
+    .btn-cancel {
+      background-color: #dc3545; color: white; text-decoration: none;
+      display: inline-block; padding: 12px; border-radius: 8px;
+      font-weight: bold; margin-top: 10px; transition: background-color 0.3s ease;
+    }
+    .btn-cancel:hover { background-color: #c82333; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="../images/logo_gepuk.png" alt="FoodSmart Logo" class="logo"/>
+    <nav>
+      <ul>
+        <li><a href="index_online.html">Home</a></li>
+        <li><a href="menu_online.html">Menu</a></li>
+        <li><a href="order_online.html">Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="payment-container">
+    <h1>Payment Details</h1>
+    <p>Please choose your preferred payment method below:</p>
+
+    <form action="order_online_process.php" method="POST" id="paymentForm">
+      <!-- Hidden form fields -->
+      <input type="hidden" name="name" id="hiddenName">
+      <input type="hidden" name="email" id="hiddenEmail"> <!-- ✅ Added -->
+      <input type="hidden" name="contact" id="hiddenContact">
+      <input type="hidden" name="address" id="hiddenAddress">
+      <input type="hidden" name="instructions" id="hiddenInstructions">
+      <input type="hidden" name="qty_A" id="hiddenQtyA">
+      <input type="hidden" name="qty_B" id="hiddenQtyB">
+      <input type="hidden" name="qty_C" id="hiddenQtyC">
+      <input type="hidden" name="qty_D" id="hiddenQtyD">
+      <input type="hidden" name="totalPrice" id="hiddenTotal">
+      <input type="hidden" name="payment_method" id="hiddenPaymentMethod">
+
+      <label for="method"><strong>Payment Method:</strong></label>
+      <select id="method" required>
+        <option value="" disabled selected>-- Select Payment Method --</option>
+        <option value="cash">Cash on Delivery</option>
+        <option value="tng">Touch 'n Go</option>
+        <option value="onlinebanking">Online Banking</option>
+      </select>
+
+      <button type="submit" class="btn-confirm">Confirm Payment</button>
+    </form>
+
+    <a href="order_online.html" class="btn-cancel">Cancel</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 FoodSmart. Online Ordering System</p>
+  </footer>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    document.getElementById("hiddenName").value = urlParams.get("name") || "";
+    document.getElementById("hiddenEmail").value = urlParams.get("email") || ""; // ✅ Added
+    document.getElementById("hiddenContact").value = urlParams.get("contact") || "";
+    document.getElementById("hiddenAddress").value = urlParams.get("address") || "";
+    document.getElementById("hiddenInstructions").value = urlParams.get("instructions") || "";
+    document.getElementById("hiddenQtyA").value = urlParams.get("qty_A") || "0";
+    document.getElementById("hiddenQtyB").value = urlParams.get("qty_B") || "0";
+    document.getElementById("hiddenQtyC").value = urlParams.get("qty_C") || "0";
+    document.getElementById("hiddenQtyD").value = urlParams.get("qty_D") || "0";
+    document.getElementById("hiddenTotal").value = urlParams.get("totalPrice") || "0.00";
+
+    document.getElementById("paymentForm").addEventListener("submit", function () {
+      document.getElementById("hiddenPaymentMethod").value = document.getElementById("method").value;
+    });
+  </script>
+</body>
+</html>
